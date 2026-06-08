@@ -1,0 +1,7 @@
+# Large DALL-E generated grid images
+ChatGPT Image *.png
+ChatGPT*.png
+preview_analysis.png
+
+# Grid/cropping working directory
+images_grid/

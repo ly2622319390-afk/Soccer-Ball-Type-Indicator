@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>世界杯人格测试 | 你的SBTI是什么？</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f5f5f7;
+  --card:#fff;
+  --card-hover:#f0f0f2;
+  --gold:#f5c518;
+  --green:#00c853;
+  --red:#ff1744;
+  --blue:#2979ff;
+  --purple:#b388ff;
+  --text:#1d1d1f;
+  --text2:#6e6e73;
+  --text3:#aeaeb2;
+  --radius:16px;
+  --radius-sm:10px;
+  --shadow:0 2px 16px rgba(0,0,0,.06);
+  --border:rgba(0,0,0,.06);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans SC",sans-serif;
+  background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;
+}
+.hidden{display:none!important}
+#app{max-width:480px;margin:0 auto;min-height:100vh;position:relative;padding:0 16px}
+#start-page{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;text-align:center;padding:40px 16px}
+.start-badge{font-size:64px;margin-bottom:8px;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.start-title{font-size:36px;font-weight:800;background:linear-gradient(135deg,#1a1a2e,#00c853);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;line-height:1.2}
+.start-sub{font-size:16px;color:var(--text2);margin-bottom:32px;line-height:1.6}
+.start-sub span{display:block}
+.start-info{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;width:100%;max-width:360px;margin-bottom:40px}
+.start-info-item{background:var(--card);border-radius:var(--radius-sm);padding:16px 8px;border:1px solid var(--border)}
+.start-info-item .num{font-size:24px;font-weight:700;color:#1a1a2e;display:block}
+.start-info-item .label{font-size:12px;color:var(--text2);margin-top:2px}
+.start-btn{width:100%;max-width:360px;padding:18px;border:none;border-radius:50px;background:linear-gradient(135deg,#1a1a2e,#2d2d5e);color:#fff;font-size:18px;font-weight:600;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 20px rgba(26,26,46,.2)}
+.start-btn:hover{transform:translateY(-2px);box-shadow:0 6px 28px rgba(26,26,46,.3)}
+.start-footer{font-size:12px;color:var(--text3);margin-top:32px}
+#quiz-page{padding-top:0}
+.quiz-header{display:flex;align-items:center;gap:12px;padding:16px 0 12px}
+.quiz-back{background:none;border:none;color:var(--text2);font-size:20px;cursor:pointer;padding:4px 8px;border-radius:8px;transition:background .2s;line-height:1}
+.quiz-back:hover{background:var(--card-hover)}
+.quiz-progress-text{font-size:13px;color:var(--text2);flex:1;text-align:right}
+.quiz-progress-bar{width:100%;height:4px;background:rgba(0,0,0,.06);border-radius:2px;overflow:hidden;margin-bottom:24px}
+.quiz-progress-fill{height:100%;background:linear-gradient(90deg,#1a1a2e,#00c853);border-radius:2px;transition:width .3s ease;width:0%}
+.quiz-module{font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.quiz-question{font-size:20px;font-weight:600;line-height:1.5;margin-bottom:24px;min-height:56px}
+.quiz-options{display:flex;flex-direction:column;gap:10px}
+.quiz-option{background:var(--card);border:2px solid var(--border);border-radius:var(--radius);padding:16px 18px;cursor:pointer;display:flex;align-items:center;gap:14px;transition:all .15s ease;position:relative;box-shadow:0 1px 4px rgba(0,0,0,.02)}
+.quiz-option:hover{background:var(--card-hover);border-color:rgba(0,0,0,.1);transform:translateX(4px)}
+.quiz-option.selected{border-color:#1a1a2e;background:#f0f0ff;transform:translateX(6px);box-shadow:0 2px 8px rgba(26,26,46,.1)}
+.quiz-option-label{width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.04);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;flex-shrink:0;color:var(--text2);transition:all .2s}
+.quiz-option.selected .quiz-option-label{background:#1a1a2e;color:#fff}
+.quiz-option-text{font-size:16px;line-height:1.4;flex:1}
+#result-page{padding-bottom:60px}
+.result-header{text-align:center;padding:24px 0 0}
+.result-badge{font-size:48px;display:block;margin-bottom:2px}
+.result-main-name{font-size:28px;font-weight:800;margin-bottom:2px}
+.result-main-title{font-size:14px;color:var(--text2);margin-bottom:8px}
+.result-rarity{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.04);padding:3px 12px;border-radius:20px;font-size:12px;color:var(--text2);margin-bottom:12px}
+.result-rarity-stars{color:var(--gold);letter-spacing:2px}
+.result-img{width:100%;max-width:280px;margin:0 auto 16px;border-radius:var(--radius-sm);overflow:hidden;background:var(--card);box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.result-img img{width:100%;height:auto;display:block}
+.result-desc{background:var(--card);border-radius:var(--radius);padding:20px;border:1px solid var(--border);line-height:1.8;font-size:14px;color:var(--text2);margin-bottom:12px;box-shadow:var(--shadow)}
+.result-desc p{margin-bottom:8px}
+.result-desc p:last-child{margin-bottom:0}
+.result-roast{background:linear-gradient(135deg,rgba(26,26,46,.04),rgba(0,200,83,.04));border-radius:var(--radius);padding:18px 20px;margin-bottom:12px;border:1px solid rgba(26,26,46,.08);font-style:italic}
+.result-roast-icon{font-size:18px;margin-bottom:6px;opacity:.4}
+.result-roast-text{font-size:14px;color:#1a1a2e;line-height:1.7}
+.result-section-title{font-size:13px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;font-weight:600}
+.result-card{background:var(--card);border-radius:var(--radius);padding:20px;border:1px solid var(--border);margin-bottom:10px;box-shadow:var(--shadow)}
+.attr-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:10px}
+.attr-bar{display:flex;align-items:center;gap:8px;font-size:12px}
+.attr-bar-label{width:68px;color:var(--text2);flex-shrink:0;text-align:right}
+.attr-bar-track{flex:1;height:5px;background:rgba(0,0,0,.04);border-radius:3px;overflow:hidden}
+.attr-bar-fill{height:100%;border-radius:3px;transition:width .6s ease}
+.attr-bar-val{width:24px;font-size:11px;color:var(--text3);text-align:right;flex-shrink:0}
+.radar-wrap{background:var(--card);border-radius:var(--radius);padding:16px;text-align:center;box-shadow:var(--shadow);margin-bottom:10px}
+.radar-wrap canvas{width:100%;max-width:300px;height:auto}
+.layer-tags{display:flex;flex-wrap:wrap;gap:6px}
+.layer-tag{background:rgba(0,0,0,.04);padding:5px 12px;border-radius:16px;font-size:13px;display:inline-flex;align-items:center;gap:5px}
+.dna-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dna-item{text-align:center;padding:10px}
+.dna-item .flag{font-size:32px;display:block;margin-bottom:2px}
+.dna-item .name{font-size:13px;font-weight:600;margin-bottom:1px}
+.dna-item .pct{font-size:18px;font-weight:700;color:#1a1a2e}
+.dna-item .sub{font-size:11px;color:var(--text3)}
+.text-center{text-align:center}
+.teammate-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.04)}
+.teammate-item:last-child{border-bottom:none}
+.teammate-avatar{font-size:24px;flex-shrink:0;width:36px;text-align:center}
+.teammate-info{flex:1}
+.teammate-name{font-size:13px;font-weight:600}
+.teammate-reason{font-size:12px;color:var(--text3);margin-top:1px;line-height:1.4}
+.share-section{display:flex;gap:10px;margin-top:20px}
+.share-btn{flex:1;padding:14px;border:none;border-radius:50px;font-size:14px;font-weight:600;cursor:pointer;transition:transform .15s}
+.share-btn:hover{transform:translateY(-2px)}
+.share-btn-primary{background:#1a1a2e;color:#fff}
+.share-btn-secondary{background:var(--card);color:var(--text2);border:1px solid var(--border)}
+.share-notice{text-align:center;font-size:12px;color:var(--text3);margin-top:10px}
+.retake-link{display:block;text-align:center;color:var(--text3);font-size:13px;margin-top:16px;cursor:pointer;transition:color .15s;text-decoration:none}
+.retake-link:hover{color:var(--text2)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp .4s ease forwards}
+.fade-up-d1{animation-delay:.08s}.fade-up-d2{animation-delay:.15s}.fade-up-d3{animation-delay:.22s}.fade-up-d4{animation-delay:.3s}
+@media(max-width:400px){
+  .start-title{font-size:28px}
+  .quiz-question{font-size:18px}
+  .result-main-name{font-size:24px}
+  .result-img{max-width:240px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const ATTR = {PASSION:'PASSION',EMOTION:'EMOTION',ANALYSIS:'ANALYSIS',SOCIAL:'SOCIAL',FUN:'FUN',MYSTERY:'MYSTERY',FOLLOW:'FOLLOW',FOOD:'FOOD',STAR:'STAR',CLOUD:'CLOUD'};
+const ALL_ATTRS = Object.values(ATTR);
+const MAX_RAW = {PASSION:14,EMOTION:8,ANALYSIS:13,SOCIAL:23,FUN:9,MYSTERY:6,FOLLOW:7,FOOD:8,STAR:5,CLOUD:12};
+const ATTR_LABEL = {PASSION:'狂热值',EMOTION:'情绪值',ANALYSIS:'分析值',SOCIAL:'社交值',FUN:'乐子值',MYSTERY:'玄学值',FOLLOW:'跟风值',FOOD:'干饭值',STAR:'颜值值',CLOUD:'云看球值'};
+const ATTR_COLOR = {PASSION:'#ff1744',EMOTION:'#ff9100',ANALYSIS:'#448aff',SOCIAL:'#00c853',FUN:'#ffd600',MYSTERY:'#b388ff',FOLLOW:'#ff6d00',FOOD:'#ffab00',STAR:'#e040fb',CLOUD:'#78909c'};
+
+const QUESTIONS = [
+  {id:'q1',module:'世界杯启动阶段',text:'距离世界杯还有一周，手机突然弹出赛程通知。\n你会：',options:[
+    {label:'A',text:'收藏下来',attr:{ANALYSIS:1,PASSION:1}},{label:'B',text:'转发给朋友',attr:{SOCIAL:1,PASSION:1}},{label:'C',text:'顺手划掉',attr:{CLOUD:1}},{label:'D',text:'到时候再说',attr:{FOLLOW:1}}]},
+  {id:'q2',module:'世界杯启动阶段',text:'世界杯开幕当天，朋友圈突然热闹起来。\n你第一反应：',options:[
+    {label:'A',text:'终于开始了',attr:{PASSION:1}},{label:'B',text:'今晚约谁',attr:{SOCIAL:1}},{label:'C',text:'看看有什么新梗',attr:{FUN:1}},{label:'D',text:'发生什么事了',attr:{CLOUD:1}}]},
+  {id:'q3',module:'世界杯启动阶段',text:'如果世界杯是一种天气。\n你觉得更像：',options:[
+    {label:'A',text:'台风',attr:{PASSION:1}},{label:'B',text:'过年',attr:{SOCIAL:1}},{label:'C',text:'夜市',attr:{FOOD:1}},{label:'D',text:'热搜',attr:{CLOUD:1}}]},
+  {id:'q4',module:'熬夜时刻',text:'凌晨2:50。\n闹钟响了。你会：',options:[
+    {label:'A',text:'秒起',attr:{PASSION:1}},{label:'B',text:'再眯五分钟',attr:{EMOTION:1}},{label:'C',text:'看看群里有没有人醒着',attr:{SOCIAL:1}},{label:'D',text:'关掉继续睡',attr:{CLOUD:1}}]},
+  {id:'q5',module:'熬夜时刻',text:'比赛开始前，你发现网络突然变卡。\n你第一反应：',options:[
+    {label:'A',text:'重启设备',attr:{ANALYSIS:1}},{label:'B',text:'问朋友有没有同样问题',attr:{SOCIAL:1}},{label:'C',text:'发朋友圈吐槽',attr:{FUN:1}},{label:'D',text:'算了睡觉',attr:{CLOUD:1}}]},
+  {id:'q6',module:'熬夜时刻',text:'世界杯期间最危险的是：',options:[
+    {label:'A',text:'错过进球',attr:{PASSION:1}},{label:'B',text:'错过群消息',attr:{SOCIAL:1}},{label:'C',text:'第二天照镜子',attr:{FOOD:1,STAR:1}},{label:'D',text:'第二天上班',attr:{EMOTION:1}}]},
+  {id:'q7',module:'朋友与观赛',text:'朋友发来一句：\n"今晚整吗？"\n你理解成：',options:[
+    {label:'A',text:'看球',attr:{PASSION:1}},{label:'B',text:'聚会',attr:{SOCIAL:1}},{label:'C',text:'出门',attr:{FOOD:1}},{label:'D',text:'谁踢谁',attr:{FOLLOW:1}}]},
+  {id:'q8',module:'朋友与观赛',text:'绝杀进球后。\n你最先想做什么：',options:[
+    {label:'A',text:'看回放',attr:{ANALYSIS:1}},{label:'B',text:'找人分享',attr:{SOCIAL:1}},{label:'C',text:'保存视频',attr:{FUN:1,STAR:1}},{label:'D',text:'看热搜',attr:{CLOUD:1}}]},
+  {id:'q9',module:'朋友与观赛',text:'如果今晚只能拥有一个。\n你选：',options:[
+    {label:'A',text:'精彩比赛',attr:{PASSION:1}},{label:'B',text:'老朋友',attr:{SOCIAL:1}},{label:'C',text:'放松时光',attr:{FOOD:1}},{label:'D',text:'热搜头条',attr:{FOLLOW:1}}]},
+  {id:'q25',module:'朋友与观赛',text:'朋友发来一张球员照片。\n你第一反应：',options:[
+    {label:'A',text:'谁？',attr:{ANALYSIS:1}},{label:'B',text:'挺帅的',attr:{STAR:1}},{label:'C',text:'有梗吗',attr:{FUN:1}},{label:'D',text:'转发',attr:{SOCIAL:1}}]},
+  {id:'q10',module:'进球瞬间',text:'主队进球。\n你的真实反应更像：',options:[
+    {label:'A',text:'从椅子上弹起来',attr:{EMOTION:1}},{label:'B',text:'转头找人',attr:{SOCIAL:1}},{label:'C',text:'立刻拿手机',attr:{FUN:1,STAR:1}},{label:'D',text:'观察大家反应',attr:{CLOUD:1}}]},
+  {id:'q11',module:'进球瞬间',text:'如果这一刻被监控拍下来。\n最可能是：',options:[
+    {label:'A',text:'大喊',attr:{EMOTION:1}},{label:'B',text:'大笑',attr:{SOCIAL:1}},{label:'C',text:'拍桌子',attr:{FUN:1}},{label:'D',text:'一脸懵',attr:{CLOUD:1}}]},
+  {id:'q12',module:'进球瞬间',text:'补时最后一分钟。\n你感觉：',options:[
+    {label:'A',text:'心跳变快',attr:{EMOTION:1}},{label:'B',text:'群消息变快',attr:{SOCIAL:1}},{label:'C',text:'时间变慢',attr:{PASSION:1}},{label:'D',text:'我想睡觉',attr:{CLOUD:1}}]},
+  {id:'q13',module:'足球理解',text:'输球后。\n你最想知道：',options:[
+    {label:'A',text:'为什么输',attr:{ANALYSIS:1}},{label:'B',text:'大家怎么说',attr:{SOCIAL:1}},{label:'C',text:'有什么梗',attr:{FUN:1}},{label:'D',text:'谁背锅',attr:{FOLLOW:1}}]},
+  {id:'q14',module:'足球理解',text:'如果你能进更衣室五分钟。\n你最想：',options:[
+    {label:'A',text:'听战术',attr:{ANALYSIS:1}},{label:'B',text:'看气氛',attr:{SOCIAL:1}},{label:'C',text:'拍照留念',attr:{STAR:1}},{label:'D',text:'吃瓜',attr:{FUN:1}}]},
+  {id:'q15',module:'足球理解',text:'世界杯里最神秘的人是：',options:[
+    {label:'A',text:'主教练',attr:{ANALYSIS:1}},{label:'B',text:'群主',attr:{SOCIAL:1}},{label:'C',text:'球星',attr:{STAR:1}},{label:'D',text:'预测博主',attr:{MYSTERY:1}}]},
+  {id:'q16',module:'玄学专区',text:'比赛前。\n你更相信：',options:[
+    {label:'A',text:'数据',attr:{ANALYSIS:1}},{label:'B',text:'状态',attr:{PASSION:1}},{label:'C',text:'直觉',attr:{MYSTERY:1}},{label:'D',text:'梦境',attr:{MYSTERY:1}}]},
+  {id:'q17',module:'玄学专区',text:'支持球队输了。\n你觉得：',options:[
+    {label:'A',text:'实力问题',attr:{ANALYSIS:1}},{label:'B',text:'状态问题',attr:{EMOTION:1}},{label:'C',text:'运气问题',attr:{MYSTERY:1}},{label:'D',text:'不简单',attr:{MYSTERY:1}}]},
+  {id:'q18',module:'玄学专区',text:'预测比赛时。\n你更像：',options:[
+    {label:'A',text:'分析师',attr:{ANALYSIS:1}},{label:'B',text:'乐观派',attr:{EMOTION:1}},{label:'C',text:'随缘派',attr:{FOLLOW:1}},{label:'D',text:'预言家',attr:{MYSTERY:1}}]},
+  {id:'q19',module:'世界杯生活方式',text:'世界杯结束后。\n你最可能发现：',options:[
+    {label:'A',text:'收藏夹爆满',attr:{ANALYSIS:1}},{label:'B',text:'联系人变多',attr:{SOCIAL:1}},{label:'C',text:'体重增加',attr:{FOOD:1}},{label:'D',text:'热搜看完了',attr:{CLOUD:1}}]},
+  {id:'q20',module:'世界杯生活方式',text:'比赛还有10分钟开始。\n你发现什么都没准备。\n第一反应：',options:[
+    {label:'A',text:'检查直播',attr:{ANALYSIS:1}},{label:'B',text:'看谁在线',attr:{SOCIAL:1}},{label:'C',text:'看看周围',attr:{FOOD:1}},{label:'D',text:'应该没事',attr:{FOLLOW:1}}]},
+  {id:'q21',module:'世界杯生活方式',text:'世界杯最像：',options:[
+    {label:'A',text:'热血动漫',attr:{PASSION:1}},{label:'B',text:'同学聚会',attr:{SOCIAL:1}},{label:'C',text:'深夜生活',attr:{FOOD:1}},{label:'D',text:'连续剧',attr:{FUN:1}}]},
+  {id:'q26',module:'世界杯生活方式',text:'看到球员的入场穿搭。\n你会：',options:[
+    {label:'A',text:'分析品牌',attr:{ANALYSIS:1}},{label:'B',text:'截图发群里',attr:{SOCIAL:1}},{label:'C',text:'看脸就行了',attr:{STAR:1}},{label:'D',text:'划过去',attr:{CLOUD:1}}]},
+  {id:'q22',module:'终极身份题',text:'如果世界杯是大学选修课。\n你会：',options:[
+    {label:'A',text:'坐第一排',attr:{ANALYSIS:1}},{label:'B',text:'和朋友一起抢课',attr:{SOCIAL:1}},{label:'C',text:'看评价',attr:{FOLLOW:1}},{label:'D',text:'考前再说',attr:{CLOUD:1}}]},
+  {id:'q23',module:'终极身份题',text:'世界杯结束后。\n你最舍不得：',options:[
+    {label:'A',text:'比赛',attr:{PASSION:1}},{label:'B',text:'人',attr:{SOCIAL:1}},{label:'C',text:'那段生活节奏',attr:{FOOD:1}},{label:'D',text:'梗',attr:{FUN:1}}]},
+  {id:'q24',module:'终极身份题',text:'如果世界杯突然停电。\n你最担心：',options:[
+    {label:'A',text:'比赛',attr:{PASSION:1}},{label:'B',text:'大家',attr:{SOCIAL:1}},{label:'C',text:'计划被打乱',attr:{FOOD:1}},{label:'D',text:'热搜没了',attr:{CLOUD:1}}]},
+  {id:'q27',module:'终极身份题',text:'世界杯最佳镜头应该是：',options:[
+    {label:'A',text:'绝杀瞬间',attr:{PASSION:1}},{label:'B',text:'庆祝画面',attr:{EMOTION:1}},{label:'C',text:'球员特写',attr:{STAR:1}},{label:'D',text:'观众反应',attr:{SOCIAL:1}}]}
+];
+
+const PERSONALITIES = [
+  {id:'night_king',name:'夜行球王',emoji:'🌙',title:'熬夜战神',stars:4,color:'#1a1a2e',
+   desc:'<p>凌晨2:50的闹钟对别人是折磨，对你是集结号。你有一套成熟的"半夜起床观赛流程"：静音手机、轻手轻脚、冰箱里提前备好了饮料。第二天同事问你为什么黑眼圈，你说"昨晚月亮太亮"。</p><p>你的朋友圈在世界杯期间呈现出诡异的活跃时间——全是后半夜。0点之后的比赛才是真正的足球，白天的比赛那是给小孩看的。你不是在看球，你是在值夜班。守护足球世界，你是认真的。</p>',
+   boost:{PASSION:1,EMOTION:.4},penalty:{CLOUD:.6},roast:'世界杯没开始前你在睡觉，世界杯开始后睡觉在等你。',
+   teammates:[
+     {id:'scream_chicken',desc:'你的冷静需要他来点燃——虽然耳朵可能会有点疼'},
+     {id:'feast_mvp',desc:'你看球需要补给，他已经把冰箱塞满了'},
+     {id:'coffee_immortal',desc:'你们轮流打瞌睡互相叫醒，是最佳熬夜拍档'}]},
+  {id:'scream_chicken',name:'电子尖叫鸡',emoji:'🐔',title:'人体尖叫触发器',stars:4,color:'#e65100',
+   desc:'<p>你家客厅的隔音效果是世界杯期间整个小区最大的笑话。进球的那一刻，你的叫声比进球本身还精彩。邻居已经在业主群问"谁家在杀鸡"三次了。</p><p>你的嗓子在世界杯结束后比球员还沙哑。你本人对此的解释是："我不喊出来，那进球不就白进了吗？"唯一的副作用是：你家狗现在一听到国歌就跟着嚎。</p>',
+   boost:{EMOTION:1,PASSION:.5},penalty:{CLOUD:.4},roast:'世界杯期间你家方圆500米的狗都学会了狼叫。',
+   teammates:[
+     {id:'party_machine',desc:'你负责尖叫，他负责组织——动静组合'},
+     {id:'meme_merchant',desc:'你的精彩瞬间会被他做成表情包'}]},
+  {id:'clutch_king',name:'绝杀收割机',emoji:'⚡',title:'补时之王',stars:5,color:'#ffd600',
+   desc:'<p>对你来说，比赛只分为两种：补时阶段和垃圾时间。前85分钟你甚至在刷手机，一到80分钟你突然坐直——好戏要开场了。你的世界杯记忆里有一半是90分钟后的进球。</p><p>朋友问你为什么不看前面，你说"前面那是热身"。补时是你的一天当中最有仪式感的时刻——虽然一天有24小时，但你只活那几分钟。</p>',
+   boost:{PASSION:.7,EMOTION:.7},penalty:{CLOUD:.5},roast:'对于你来说，比赛从第85分钟才开始，前面都是热身。',
+   teammates:[
+     {id:'tear_fan',desc:'绝杀后你需要一个陪你哭的人——他随时可以'},
+     {id:'data_alchemist',desc:'他会告诉你这个绝杀的xG只有0.03'}]},
+  {id:'tear_fan',name:'泪失禁球迷',emoji:'😭',title:'纸巾代言人',stars:5,color:'#2962ff',
+   desc:'<p>世界杯对你来说不是体育赛事，是每四年一次的大型催泪纪录片。球员唱国歌你眼眶红，绝杀了你哭，输了你哭得更凶。你妈已经习惯了世界杯期间家里纸巾消耗量暴增400%。</p><p>别人问你为什么喜欢看球，你说"你不觉得这很感人吗？"——对方：？？？</p>',
+   boost:{EMOTION:1,MYSTERY:.3},penalty:{ANALYSIS:.4},roast:'你需要的不是战术分析，是一包抽纸。建议囤货。',
+   teammates:[
+     {id:'clutch_king',desc:'绝杀后你需要一个肩膀——他正好在旁边蹦跶'},
+     {id:'watch_buddy',desc:'他不会嘲笑你哭，只会默默把纸巾推过来'}]},
+  {id:'remote_coach',name:'遥控器主帅',emoji:'📺',title:'战术上帝',stars:3,color:'#00bcd4',
+   desc:'<p>你手里那个遥控器不是遥控器，是战术板。每次换人你都要点评，每次丢球你都要分析。你老婆已经学会了一句万能回复："是是是，你是对的。"</p><p>你最大的遗憾是国际足联至今没给你发教练证。但没关系，这并不影响你在电视机前指挥世界级球队。如果给你一个机会，你比瓜迪奥拉还瓜迪奥拉。</p>',
+   boost:{ANALYSIS:1,PASSION:.5},penalty:{CLOUD:.4},roast:'你最大的遗憾：国际足联至今没给你发教练证。',
+   teammates:[
+     {id:'data_alchemist',desc:'你负责战术，他负责数据'},
+     {id:'field_holmes',desc:'你们俩看球就像在破案'}]},
+  {id:'bench_king',name:'替补席球王',emoji:'🪑',title:'嘴炮王者',stars:3,color:'#607d8b',
+   desc:'<p>你在球场上的跑动距离约等于从沙发到冰箱。但你的嘴从没停过。"这球要是我传……"朋友们已经形成了一个共识：听你分析战术是一种享受，看你上场踢球是一种折磨。</p><p>你不需要真的会踢，你只需要会看。你可以出书了。书名就叫《为什么我没上场》。</p>',
+   boost:{ANALYSIS:.7,FUN:.6,SOCIAL:.3},penalty:{},roast:'你上场可能跑不过裁判，但没关系——反正你也不会上场。',
+   teammates:[
+     {id:'meme_merchant',desc:'你的金句会被他做成表情包，你将成为传奇'},
+     {id:'hindsight_pro',desc:'你们加起来等于"赛前沉默+赛后满分作文"'}]},
+  {id:'data_alchemist',name:'数据炼丹师',emoji:'📊',title:'xG仙人',stars:5,color:'#2962ff',
+   desc:'<p>别人看球看比分，你看球看面板。控球率63%对37%，预期进球2.4对0.8——你的比赛这才刚刚开始。朋友们早就不跟你打赌了，因为你总能甩出一堆数据砸晕他们。</p><p>你的女朋友问你现在比分多少，你说"控球率63%"。她沉默了。你不明白她为什么沉默，因为0比0只是结果，63%控球率才是真相。</p>',
+   boost:{ANALYSIS:1,MYSTERY:.3},penalty:{EMOTION:.5},roast:'别人看球看激情，你看球看xG。女朋友问你比分，你说控球率63%对37%。',
+   teammates:[
+     {id:'remote_coach',desc:'你提供数据，他负责执行'},
+     {id:'field_holmes',desc:'你们俩加一起就是足球版CSI'}]},
+  {id:'hindsight_pro',name:'马后炮专家',emoji:'🧠',title:'事后诸葛亮',stars:3,color:'#ff6f00',
+   desc:'<p>"我早说了会这样。"——问题是，比赛开始前你并没有说。但这不重要，因为赛后你的分析丝丝入扣、鞭辟入里。</p><p>如果马后炮是一门学科，你不仅是教授，还是博导、院士、终身成就奖得主。你的论文标题是：《我为什么总是对的——虽然是在事情发生之后》。</p>',
+   boost:{FOLLOW:.7,ANALYSIS:.5,SOCIAL:.3},penalty:{PASSION:.4},roast:'如果马后炮算一门学科，你已经是博士后了。',
+   teammates:[
+     {id:'bench_king',desc:'你负责赛后完美复盘，他负责赛前完美沉默'},
+     {id:'cloud_watcher',desc:'你的分析终于有人听了——因为他没看比赛'}]},
+  {id:'four_year_npc',name:'四年限定NPC',emoji:'🎮',title:'限时返场',stars:3,color:'#4a148c',
+   desc:'<p>你平时不看球。五大联赛？不知道。欧冠？没听过。但世界杯一开打，你突然比谁都懂。你的热爱是真的——虽然只持续一个月。</p><p>你是每四年刷新一次的限定款球迷，属于世界杯限定DLC。决赛一结束，你的足球知识就像灰姑娘的南瓜马车一样清零了。但四年后你又会满血复活。</p>',
+   boost:{CLOUD:.8,FOLLOW:.4},penalty:{PASSION:.7},roast:'你四年看一次球，一次看够四年的。比赛结束足球知识随之清零。',
+   teammates:[
+     {id:'party_machine',desc:'他负责组织，你负责出现'},
+     {id:'cloud_watcher',desc:'你们可以在都不看比赛的情况下聊一下午'}]},
+  {id:'party_machine',name:'气氛永动机',emoji:'🎉',title:'派对核心',stars:4,color:'#ff6d00',
+   desc:'<p>世界杯对你来说是一个月的大型派对。比赛是背景音，人才是重点。你家客厅在世界杯期间变成了小区最火的观赛点。</p><p>你不需要懂球，只需要懂怎么让人开心。你是世界杯组委会欠薪的最佳员工。</p>',
+   boost:{SOCIAL:1,FUN:.6,PASSION:.3},penalty:{CLOUD:.4},roast:'你组织观赛的热情，堪比世界杯组委会。不同的是你真的靠谱。',
+   teammates:[
+     {id:'feast_mvp',desc:'你负责组织活动，他负责采购食材'},
+     {id:'watch_buddy',desc:'他负责陪伴，你负责气氛'}]},
+  {id:'meme_merchant',name:'梗图军火商',emoji:'🃏',title:'表情包富翁',stars:4,color:'#00c853',
+   desc:'<p>进球后的第3秒你的截图键已经按下了。第10秒配好了文字。第30秒梗图已经在群里传开了。你的手速比球员的脚速还快。</p><p>你的手机相册里全是比赛截图，你女朋友翻你手机的时候以为你出轨了——不，那只是你收藏的800张表情包素材。</p>',
+   boost:{FUN:1,SOCIAL:.4},penalty:{ANALYSIS:.3},roast:'比赛结束前，你已经完成了素材采集——并完成了二次创作。',
+   teammates:[
+     {id:'bench_king',desc:'他的金句是你的配文灵感来源'},
+     {id:'scream_chicken',desc:'他的夸张表情是你最喜欢的素材'}]},
+  {id:'looks_scout',name:'颜值球探',emoji:'👀',title:'颜值裁判员',stars:4,color:'#e040fb',
+   desc:'<p>"踢得怎么样不重要，主要看脸。"你打开世界杯不是为了看球，是为了看人。你的世界杯阵容是根据颜值排的，门将必须帅，教练最好也能看。</p><p>你对足球的理解可能不够深，但对"好看"的理解是顶级的。世界杯对你来说不是体育盛事，是全球四年一度的型男选秀大赛。</p>',
+   boost:{STAR:1,FUN:.3,SOCIAL:.3},penalty:{},roast:'对别人来说是世界杯，对你是全球型男选秀大赛。',
+   teammates:[
+     {id:'party_machine',desc:'你指出帅哥，他叫大家来看'},
+     {id:'meme_merchant',desc:'你发现帅哥，他截图发群'}]},
+  {id:'cyber_prophet',name:'赛博预言帝',emoji:'🔮',title:'玄学带师',stars:5,color:'#7c4dff',
+   desc:'<p>你的世界杯预测体系堪称玄学界的百科全书：星座要合，梦境要解，穿什么颜色的内裤看球有讲究。你有一套完整的赢球仪式。</p><p>朋友们觉得你疯了——直到你真的预测对了。你微微一笑："你不懂，前天我梦到了一条蛇。"</p>',
+   boost:{MYSTERY:1,PASSION:.3},penalty:{ANALYSIS:.4},roast:'你的预测准确率取决于当天穿什么颜色的内裤。你自称这叫"变量控制"。',
+   teammates:[
+     {id:'data_alchemist',desc:'数据和玄学的终极对决——谁也说服不了谁'},
+     {id:'penalty_ptsd',desc:'你的预测刚好可以安抚他的点球焦虑'}]},
+  {id:'field_holmes',name:'球场福尔摩斯',emoji:'🔍',title:'细节侦探',stars:5,color:'#3e2723',
+   desc:'<p>你看比赛的方式像在破案。别人看进球，你看越位线。别人看配合，你看裁判的微表情。你的眼睛比VAR还精准。</p><p>你会回放十遍——不是为了看进球，是为了看"那个疑似手球到底碰没碰到"。国际足联应该请你当裁判顾问。</p>',
+   boost:{ANALYSIS:.6,MYSTERY:.6,PASSION:.3},penalty:{FUN:.3},roast:'别人看球看热闹，你看球看越位线。你的眼睛比VAR还精准。',
+   teammates:[
+     {id:'data_alchemist',desc:'你负责细节分析，他负责数据支撑'},
+     {id:'remote_coach',desc:'你发现对手弱点，他制定战术'}]},
+  {id:'penalty_ptsd',name:'点球PTSD患者',emoji:'💀',title:'点球创伤者',stars:4,color:'#b71c1c',
+   desc:'<p>点球大战对你来说不是比赛，是公开处刑。你会站起来、坐下去、捂脸、从指缝里看、又捂脸——不到90秒的消耗堪比跑了个马拉松。</p><p>你甚至考虑过去看心理医生，但你算了算，四年才一次，忍忍就过了。每四年你的PTSD复发一次，然后花四年痊愈。</p>',
+   boost:{EMOTION:.7,MYSTERY:.5,PASSION:.4},penalty:{ANALYSIS:.3},roast:'点球大战对你来说不是比赛，是恐怖片——但你还是会从指缝里看完。',
+   teammates:[
+     {id:'cyber_prophet',desc:'他的玄学预测可以提前告诉你结果'},
+     {id:'watch_buddy',desc:'他会握住你的手说"没事的"——虽然他自己也慌了'}]},
+  {id:'champion_hobo',name:'冠军流浪汉',emoji:'🏆',title:'冠军人脉王',stars:4,color:'#ffab00',
+   desc:'<p>你支持过的球队比你换过的手机还多。巴西强的时候支持巴西，法国夺冠了朋友圈背景就变成法国旗。你的原则很简单：谁强我跟谁，永远不受伤。</p><p>朋友们说你是伪球迷，你说他们是输家。你说得对，你确实年年赢——虽然不是你在踢。</p>',
+   boost:{FOLLOW:1,SOCIAL:.3},penalty:{PASSION:.6},roast:'你支持的球队很多，但受伤的总是朋友圈——他们跟不上你的转会速度。',
+   teammates:[
+     {id:'party_machine',desc:'你负责宣布"今天我支持XX队"'},
+     {id:'hindsight_pro',desc:'他在赛后证明你支持对了'}]},
+  {id:'feast_mvp',name:'饭局MVP',emoji:'🍺',title:'干饭之王',stars:3,color:'#bf360c',
+   desc:'<p>世界杯对你来说是一场历时一个月的美食节。你的冰箱在世界杯期间的储备量可以开一个小卖部。比赛还没开始，你的准备工作已经完成了。</p><p>你的世界杯记忆点不是进球，是"那场我吃了什么"。对你来说，比分可能会忘，但菜单不会。</p>',
+   boost:{FOOD:1,SOCIAL:.5},penalty:{ANALYSIS:.3},roast:'你唯一记得的比分，可能是烧烤店包厢号。',
+   teammates:[
+     {id:'party_machine',desc:'你负责投喂，他负责组织'},
+     {id:'night_king',desc:'凌晨的比赛他熬夜，你负责给他做宵夜'}]},
+  {id:'watch_buddy',name:'看球搭子王',emoji:'🤝',title:'陪伴型球迷',stars:3,color:'#00897b',
+   desc:'<p>你有一个原则：一个人不看球。"看球不找人，不如看回放。"你是那种谁来都行但一定要有人陪的球迷。</p><p>朋友们约看球第一个找你，因为你不挑队、不抢话、能接梗。你是最不出彩的球迷，但你是最重要的那个。</p>',
+   boost:{SOCIAL:1,PASSION:.3},penalty:{CLOUD:.5},roast:'如果世界杯有最佳陪伴奖，你必须是第一个获奖者。虽然你不知道和谁比。',
+   teammates:[
+     {id:'party_machine',desc:'你负责陪，他负责嗨'},
+     {id:'feast_mvp',desc:'他负责吃，你负责陪他吃'}]},
+  {id:'coffee_immortal',name:'咖啡续命仙人',emoji:'☕',title:'熬夜续航者',stars:2,color:'#5d4037',
+   desc:'<p>你真的很想睡，但你又真的很想看。于是你泡了第三杯咖啡，告诉自己"看完这场就睡"——然后下一场又开始了。</p><p>你的世界杯记忆是模糊的——不是比赛不精彩，是你太困了。你与世界杯之间隔着一堵墙——咖啡因砌的。</p>',
+   boost:{CLOUD:.5,PASSION:.4,FOOD:.3},penalty:{},roast:'你与世界杯之间隔着一堵墙——咖啡因砌的。',
+   teammates:[
+     {id:'night_king',desc:'他是你不会睡过去的保证'},
+     {id:'feast_mvp',desc:'他负责投喂能量补给'}]},
+  {id:'cloud_watcher',name:'云端围观员',emoji:'☁️',title:'热搜冠军',stars:2,color:'#546e7a',
+   desc:'<p>比赛？什么比赛？哦那个啊，我在热搜上看完了。你的世界杯全程在微博和朋友圈上完成。谁赢了？热搜上看到了。</p><p>你对世界杯的了解可能比看完全场的人还全面——你知道谁赢了、谁哭了、谁有梗了。你唯一的盲区是：不太确定这些事发生在同一场比赛还是不同比赛。</p>',
+   boost:{CLOUD:1,FOLLOW:.4},penalty:{PASSION:.7,EMOTION:.4},roast:'世界杯对你来说是一场发生在手机里的都市传说。听说很精彩。',
+   teammates:[
+     {id:'four_year_npc',desc:'你们可以互相转发新闻'},
+     {id:'hindsight_pro',desc:'他的赛后果断分析是你最喜欢的内容'}]}
+];
+const PERSONALITY_MAP = Object.fromEntries(PERSONALITIES.map(p=>[p.id,p]));
+const SUB_TAGS = [
+  {id:'midnight-feast',icon:'🍖',text:'深夜补给站',match:n=>n.FOOD>55&&n.PASSION>45},{id:'clock-lost',icon:'🦇',text:'生物钟失踪人口',match:n=>n.PASSION>65&&n.CLOUD<35},{id:'full-attendance',icon:'📺',text:'全勤观赛员',match:n=>n.PASSION>60&&n.ANALYSIS>45},{id:'party-organizer',icon:'🎉',text:'看球团长',match:n=>n.SOCIAL>55&&n.FUN>45},{id:'lone-wolf',icon:'🧘',text:'独狼观赛家',match:n=>n.PASSION>40&&n.SOCIAL<35&&n.CLOUD<30},{id:'multi-screen',icon:'📱',text:'多屏监工人',match:n=>n.ANALYSIS>50&&n.FUN>40},{id:'dawn-checkin',icon:'🌙',text:'凌晨签到员',match:n=>n.PASSION>50&&n.CLOUD<25},{id:'snack-commander',icon:'🍕',text:'零食指挥官',match:n=>n.FOOD>60&&n.SOCIAL>40},{id:'meme-machine',icon:'😂',text:'梗图制造机',match:n=>n.FUN>60&&n.SOCIAL>45},{id:'chat-typhoon',icon:'💬',text:'群聊台风眼',match:n=>n.SOCIAL>65&&n.FUN>50},{id:'post-match-analyst',icon:'📋',text:'赛后复盘侠',match:n=>n.ANALYSIS>55&&n.FOLLOW>30},{id:'superstition-king',icon:'🧿',text:'玄学大师',match:n=>n.MYSTERY>55},{id:'stats-geek',icon:'📊',text:'数据狂人',match:n=>n.ANALYSIS>60&&n.MYSTERY>30},{id:'emotion-volcano',icon:'🌋',text:'情绪火山',match:n=>n.EMOTION>65&&n.PASSION>50},{id:'bandwagon-pro',icon:'🚀',text:'跟风达人',match:n=>n.FOLLOW>55&&n.SOCIAL>40},{id:'face-checker',icon:'👀',text:'颜值质检员',match:n=>n.STAR>55},{id:'coffee-zombie',icon:'☕',text:'咖啡僵尸',match:n=>n.CLOUD>40&&n.PASSION>30&&n.FOOD>30},{id:'highlights-only',icon:'🎬',text:'集锦党',match:n=>n.CLOUD>45&&n.FOLLOW>35},{id:'emotional-roller',icon:'🎢',text:'情绪过山车',match:n=>n.EMOTION>55&&n.PASSION>40},{id:'foodie-fan',icon:'🥟',text:'吃货球迷',match:n=>n.FOOD>50&&n.FUN>30},{id:'comeback-hunter',icon:'🔄',text:'逆转猎手',match:n=>n.PASSION>55&&n.EMOTION>50},{id:'tactical-genius',icon:'🧠',text:'战术天才',match:n=>n.ANALYSIS>60&&n.PASSION>35},{id:'social-butterfly',icon:'🦋',text:'社交蝴蝶',match:n=>n.SOCIAL>60&&n.EMOTION>30},{id:'vodka-sipper',icon:'🥃',text:'独酌观赛人',match:n=>n.FOOD>40&&n.SOCIAL<30},
+];
+const DNA_COUNTRIES = [
+  {id:'argentina',flag:'🇦🇷',name:'阿根廷',desc:'为绝杀流泪，为梅西熬夜，你的足球世界充满英雄主义。',weights:{EMOTION:.35,PASSION:.25,MYSTERY:.15,STAR:.15,SOCIAL:.1}},
+  {id:'brazil',flag:'🇧🇷',name:'巴西',desc:'快乐是你唯一的战术——赢了一起狂，输了一起桑巴。',weights:{FUN:.3,SOCIAL:.2,STAR:.2,PASSION:.15,FOOD:.15}},
+  {id:'germany',flag:'🇩🇪',name:'德国',desc:'在你眼里足球不是比赛，是一道需要严谨论证的数学题。',weights:{ANALYSIS:.4,PASSION:.2,SOCIAL:.15,CLOUD:.15,FOLLOW:.1}},
+  {id:'spain',flag:'🇪🇸',name:'西班牙',desc:'看到超过100脚传递你会不自觉地点头：这才叫足球。',weights:{ANALYSIS:.25,SOCIAL:.2,PASSION:.2,FOOD:.2,FUN:.15}},
+  {id:'france',flag:'🇫🇷',name:'法国',desc:'速度天赋碾压一切，你爱的是冠军，不是过程。',weights:{STAR:.3,ANALYSIS:.2,PASSION:.2,FUN:.2,SOCIAL:.1}},
+  {id:'england',flag:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',name:'英格兰',desc:'希望→激动→绝望→明年再来，你的四年周期律。',weights:{EMOTION:.3,PASSION:.25,FUN:.2,FOLLOW:.15,SOCIAL:.1}},
+];
+const PARALLEL_IDENTITIES = [
+  {id:'tactical-advisor',icon:'📋',name:'国家队战术顾问',desc:'你不会在场上踢球，而在更衣室里拿着战术板。教练的战术有一半是你画的。',match:n=>n.ANALYSIS>60},
+  {id:'locker-room-mood',icon:'🎤',name:'更衣室气氛组组长',desc:'你负责调动全队士气。赛前演讲、赛后鼓励，你是更衣室里那个不可或缺的声音。',match:n=>n.SOCIAL>55&&n.EMOTION>40},
+  {id:'team-logistics',icon:'📦',name:'国家队后勤部长',desc:'你不在聚光灯下，但少了你球队转不起来。从行程到伙食，你是一切的幕后保障。',match:n=>n.FOOD>45&&n.ANALYSIS>35&&n.SOCIAL>30},
+  {id:'worldcup-commentator',icon:'🎙️',name:'世界杯解说员',desc:'你的嘴和比赛同步。上帝视角、金句频出，解说席才是你的世界杯主场。',match:n=>n.ANALYSIS>40&&n.FUN>40&&n.SOCIAL>35},
+  {id:'youth-prodigy',icon:'⭐',name:'青训营天才',desc:'16岁就被球探盯上。你拥有天赋、速度和灵感，唯一的缺点是还没到上场年龄。',match:n=>n.STAR>40&&n.PASSION>40&&n.FUN>30},
+  {id:'bench-legend',icon:'🪑',name:'替补席传奇',desc:'你是球队的第12人。上场时间不多，但每一秒都精彩。你的人生哲学是"随时准备"。',match:n=>n.FOLLOW>40||(n.CLOUD>30&&n.EMOTION>30)},
+  {id:'scout-director',icon:'🔭',name:'球探总监',desc:'你的眼睛就是数据库。你可以在三分钟内判断一个球员值不值转会费。',match:n=>n.ANALYSIS>40&&n.STAR>35},
+  {id:'stand-leader',icon:'📣',name:'看台领唱员',desc:'全场球迷跟着你的节奏走。你是那个让球场变成演唱会的人。',match:n=>n.SOCIAL>50&&n.PASSION>40&&n.EMOTION>30},
+  {id:'clutch-hero',icon:'⚡',name:'绝杀先生',desc:'90分钟平淡无奇，补时阶段你从天而降。你的人生信条：不到最后，绝不放弃。',match:n=>n.PASSION>55&&n.EMOTION>40},
+  {id:'prophet',icon:'🔮',name:'赛博预言家',desc:'你做的梦第二天就成真。你的世界杯预测准确率高得让分析师怀疑人生。',match:n=>n.MYSTERY>50},
+];
+const POSITIONS = [
+  {id:'striker',icon:'🎯',name:'中锋',desc:'终结者。一击致命是你的信条。',weights:{PASSION:.3,STAR:.25,ANALYSIS:.2,EMOTION:.15,FUN:.1}},
+  {id:'winger',icon:'⚡',name:'边锋',desc:'速度型。你靠爆发力和技巧撕开防线。',weights:{STAR:.25,FUN:.2,PASSION:.2,SOCIAL:.15,ANALYSIS:.1}},
+  {id:'midfielder',icon:'🎼',name:'前腰',desc:'组织核心。你掌控节奏、调度全局。',weights:{ANALYSIS:.3,SOCIAL:.25,PASSION:.2,FOOD:.15,EMOTION:.1}},
+  {id:'dm',icon:'🛡️',name:'后腰',desc:'防守屏障。你干最脏的活，让队友发光。',weights:{ANALYSIS:.25,EMOTION:.2,PASSION:.2,FOLLOW:.15,CLOUD:.1}},
+  {id:'cb',icon:'🏰',name:'中后卫',desc:'防线领袖。冷静、果断、不怕对抗。',weights:{ANALYSIS:.3,EMOTION:.2,CLOUD:.15,PASSION:.15,FOLLOW:.1}},
+  {id:'gk',icon:'🧤',name:'门将',desc:'最后一关。你享受压力，也享受力挽狂澜。',weights:{MYSTERY:.25,EMOTION:.2,PASSION:.2,ANALYSIS:.15,CLOUD:.1}},
+  {id:'fullback',icon:'🏃',name:'边后卫',desc:'跑不死的体能怪。攻防一体。',weights:{SOCIAL:.2,PASSION:.2,FOOD:.2,ANALYSIS:.15,FOLLOW:.15}},
+  {id:'supersub',icon:'🔥',name:'超级替补',desc:'你上场时改变比赛。你是那个变数。',weights:{FUN:.25,STAR:.2,PASSION:.2,EMOTION:.15,MYSTERY:.1}},
+];
+const STAR_PLAYERS = [
+  {id:'messi',name:'Lionel Messi',cname:'梅西',emoji:'🇦🇷',team:'国际迈阿密',
+   desc:'创造型天才。情绪投入高，重视比赛故事感。',
+   match:{EMOTION:.2,PASSION:.2,ANALYSIS:.15,MYSTERY:.1,FUN:.05}},
+  {id:'ronaldo',name:'Cristiano Ronaldo',cname:'C罗',emoji:'🇵🇹',team:'利雅得胜利',
+   desc:'偏执型强者。自律到极致，永不服输。',
+   match:{PASSION:.25,STAR:.2,FOLLOW:.1,ANALYSIS:.1,EMOTION:.05}},
+  {id:'neymar',name:'Neymar Jr.',cname:'内马尔',emoji:'🇧🇷',team:'桑托斯',
+   desc:'快乐足球代言人。天才球员，享受比赛。',
+   match:{FUN:.25,STAR:.15,SOCIAL:.15,PASSION:.1,FOOD:.05}},
+  {id:'modric',name:'Luka Modrić',cname:'莫德里奇',emoji:'🇭🇷',team:'皇家马德里',
+   desc:'中场大脑。用脑子踢球，低调但致命。',
+   match:{ANALYSIS:.25,PASSION:.15,SOCIAL:.1,EMOTION:.1,CLOUD:.05}},
+  {id:'mbappe',name:'Kylian Mbappé',cname:'姆巴佩',emoji:'🇫🇷',team:'皇家马德里',
+   desc:'速度与激情的化身。年轻无畏。',
+   match:{STAR:.2,PASSION:.2,FUN:.1,SOCIAL:.1,ANALYSIS:.05}},
+  {id:'van_dijk',name:'Virgil van Dijk',cname:'范戴克',emoji:'🇳🇱',team:'利物浦',
+   desc:'防线上的指挥官。一切尽在掌控。',
+   match:{ANALYSIS:.2,CLOUD:-.1,EMOTION:.1,PASSION:.1,SOCIAL:.1}},
+  {id:'de_bruyne',name:'Kevin De Bruyne',cname:'德布劳内',emoji:'🇧🇪',team:'曼彻斯特城',
+   desc:'精确制导。球场上的数据大师。',
+   match:{ANALYSIS:.25,FUN:.1,PASSION:.1,SOCIAL:.1,STAR:.05}},
+  {id:'haaland',name:'Erling Haaland',cname:'哈兰德',emoji:'🇳🇴',team:'曼彻斯特城',
+   desc:'进球机器。身体碾压一切，冷静如冰。',
+   match:{PASSION:.2,STAR:.15,ANALYSIS:.1,FOOD:.1,FUN:.05,FOLLOW:.05}},
+  {id:'bellingham',name:'Jude Bellingham',cname:'贝林厄姆',emoji:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',team:'皇家马德里',
+   desc:'全能中场。自信、大场面先生、人气担当。',
+   match:{PASSION:.2,SOCIAL:.15,STAR:.15,ANALYSIS:.1,FUN:.05}},
+  {id:'vini',name:'Vinícius Jr.',cname:'维尼修斯',emoji:'🇧🇷',team:'皇家马德里',
+   desc:'桑巴舞者。盘带如诗，快乐至上。',
+   match:{FUN:.2,STAR:.2,PASSION:.1,SOCIAL:.1,FOOD:.05}},
+  {id:'salah',name:'Mohamed Salah',cname:'萨拉赫',emoji:'🇪🇬',team:'利物浦',
+   desc:'埃及法老。持续输出，低调但致命。',
+   match:{PASSION:.2,ANALYSIS:.15,STAR:.1,EMOTION:.1,FUN:.05}},
+  {id:'kane',name:'Harry Kane',cname:'凯恩',emoji:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',team:'拜仁慕尼黑',
+   desc:'全能中锋。回撤组织，样样精通。',
+   match:{ANALYSIS:.2,PASSION:.15,SOCIAL:.1,FOOD:.1,FOLLOW:.05}},
+  {id:'messi_romantic',name:'Messi',cname:'梅西（感性版）',emoji:'🇦🇷',team:'国际迈阿密',
+   desc:'重情绪、喜欢英雄主义，容易被绝杀打动。',
+   match:{EMOTION:.3,PASSION:.2,MYSTERY:.1,FUN:.05}},
+  {id:'ronaldo_winner',name:'Cristiano Ronaldo',cname:'C罗（赢家版）',emoji:'🇵🇹',team:'利雅得胜利',
+   desc:'赢家心态，永远相信自己就是那个改变比赛的人。',
+   match:{PASSION:.25,FOLLOW:.15,EMOTION:.15,STAR:.1}},
+];
+
+function calcRaw(a){const r={};ALL_ATTRS.forEach(x=>r[x]=0);for(const[q,o]of Object.entries(a)){const qq=QUESTIONS.find(x=>x.id===q);if(!qq)continue;const oo=qq.options.find(x=>x.label===o);if(!oo)continue;for(const[k,v]of Object.entries(oo.attr))r[k]+=v;}return r;}
+function norm(r){const n={};for(const a of ALL_ATTRS)n[a]=Math.min(r[a]/MAX_RAW[a]*100,100);return n;}
+function matchP(n){return PERSONALITIES.map(p=>{let pos=0,pw=0,neg=0,nw=0;for(const[a,w]of Object.entries(p.boost||{})){pos+=n[a]*w;pw+=w;}for(const[a,w]of Object.entries(p.penalty||{})){neg+=n[a]*w;nw+=w;}const ps=pw?pos/pw:0,ns=nw?neg/nw:0;return{personality:p,score:Math.round(Math.max(ps-ns*.5,0)*100)/100};}).sort((a,b)=>b.score-a.score);}
+function computeResult(answers){
+  const raw=calcRaw(answers),n=norm(raw),rankings=matchP(n),primary=rankings[0],secondary=(rankings[1]&&primary.score-rankings[1].score<=5)?rankings[1]:null;
+  const tags=SUB_TAGS.filter(t=>t.match(n)).slice(0,4);while(tags.length<4){const p=SUB_TAGS.filter(t=>!tags.find(x=>x.id===t.id));tags.push(p[0]);p.shift();break;}
+  const dr=DNA_COUNTRIES.map(c=>{let s=0;for(const[a,w]of Object.entries(c.weights))s+=n[a]*w;return{...c,score:s};}),td=dr.reduce((s,x)=>s+x.score,0)||1,dna=dr.map(c=>({...c,pct:Math.round(c.score/td*100)})).sort((a,b)=>b.pct-a.pct);
+  const id=PARALLEL_IDENTITIES.filter(x=>x.match(n))[0]||PARALLEL_IDENTITIES[6];
+  const ps=POSITIONS.map(p=>{let s=0;for(const[a,w]of Object.entries(p.weights))s+=n[a]*w;return{...p,score:s};}).sort((a,b)=>b.score-a.score);
+  const ss=STAR_PLAYERS.map(sp=>{let s=0;for(const[a,w]of Object.entries(sp.match||{}))s+=n[a]*w;const pa=primary.personality.boost?Object.keys(primary.personality.boost).reduce((s,a)=>s+(n[a]||0)*(primary.personality.boost[a]||0),0)/50:0;return{...sp,score:s+pa*10};}).sort((a,b)=>b.score-a.score);
+  const teammates=(primary.personality.teammates||[]).map(t=>{const tp=PERSONALITY_MAP[t.id];return tp?{personality:tp,desc:t.desc}:null;}).filter(Boolean);
+  return{raw,n,rankings,primary,secondary,subTags:tags,dna:dna.slice(0,4),identity:id,position:ps[0],starPlayer:ss[0],teammates};
+}
+function posSvg(id){
+  const C={striker:[25,9],winger:[42,25],midfielder:[25,30],dm:[25,44],cb:[25,56],gk:[25,68],fullback:[8,54],supersub:[3,40]};
+  const [x,y]=C[id]||[25,38];
+  return `<svg viewBox="0 0 50 78" style="width:38px;height:59px;display:inline-block;vertical-align:middle"><rect x="2" y="2" width="46" height="74" rx="4" fill="none" stroke="#d2d2d7" stroke-width="1"/><line x1="2" y1="39" x2="48" y2="39" stroke="#d2d2d7" stroke-width=".7"/><circle cx="25" cy="39" r="6" fill="none" stroke="#d2d2d7" stroke-width=".5"/><rect x="12" y="2" width="26" height="10" rx="1" fill="none" stroke="#d2d2d7" stroke-width=".5"/><rect x="12" y="66" width="26" height="10" rx="1" fill="none" stroke="#d2d2d7" stroke-width=".5"/><circle cx="${x}" cy="${y}" r="4" fill="#1a1a2e" stroke="#fff" stroke-width="1.5"/></svg>`;
+}
+
+let state={answers:{},currentQ:0,result:null};
+const app=document.getElementById('app');
+function render(){const h=location.hash.slice(1);if(h){try{const d=JSON.parse(atob(h));if(d.a){state.answers=d.a;state.result=computeResult(state.answers);renderResult();return;}}catch(e){}}renderStart();}
+function renderStart(){document.title='世界杯人格测试 | 你的SBTI是什么？';app.innerHTML=`<div id="start-page"><div class="start-badge">⚽</div><div class="start-title">世界杯人格测试</div><div class="start-sub"><span>27道题 · 解锁你的足球人格</span><span>测一测你是哪种世界杯球迷</span></div><div class="start-info"><div class="start-info-item"><span class="num">27</span><span class="label">道精选题</span></div><div class="start-info-item"><span class="num">20</span><span class="label">种人格</span></div><div class="start-info-item"><span class="num">8</span><span class="label">层报告</span></div></div><button class="start-btn" onclick="startQuiz()">开始测试</button><div class="start-footer">预计用时 3-5 分钟</div></div>`;}
+function startQuiz(){state.answers={};state.currentQ=0;state.result=null;location.hash='';renderQuestion(0);}
+function renderQuestion(i){const q=QUESTIONS[i];if(!q)return;state.currentQ=i;document.title=`问题 ${i+1}/${QUESTIONS.length} | 世界杯人格测试`;const pct=Math.round(i/QUESTIONS.length*100),sel=state.answers[q.id]||'';app.innerHTML=`<div id="quiz-page"><div class="quiz-header"><button class="quiz-back" onclick="goBack()">←</button><div class="quiz-progress-text">${i+1}/${QUESTIONS.length}</div></div><div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:${pct}%"></div></div><div class="quiz-module">${q.module}</div><div class="quiz-question">${q.text.replace(/\n/g,'<br>')}</div><div class="quiz-options">${q.options.map(o=>`<div class="quiz-option${sel===o.label?' selected':''}" onclick="selectOption('${q.id}','${o.label}',${i})"><div class="quiz-option-label">${o.label}</div><div class="quiz-option-text">${o.text}</div></div>`).join('')}</div></div>`;}
+function selectOption(q,o,i){state.answers[q]=o;if(i<QUESTIONS.length-1){renderQuestion(i+1);}else{finishQuiz();}}
+function goBack(){if(state.currentQ>0){renderQuestion(state.currentQ-1);}else{renderStart();}}
+function finishQuiz(){state.result=computeResult(state.answers);location.hash=btoa(JSON.stringify({a:state.answers}));renderResult();}
+function renderResult(){
+  const r=state.result;if(!r)return;const p=r.primary.personality;
+  document.title=`${p.emoji} ${p.name} | 我的世界杯人格`;
+  app.innerHTML=`<div id="result-page"><div class="result-header fade-up"><span class="result-badge">${p.emoji}</span><div class="result-main-name" style="color:${p.color}">${p.name}</div><div class="result-main-title">${p.title}</div><div class="result-rarity"><span class="result-rarity-stars">${'★'.repeat(p.stars)}${'☆'.repeat(5-p.stars)}</span></div></div><div class="result-img fade-up fade-up-d1"><img src="images/${p.id}.png" alt="${p.name}" onerror="this.style.display='none'"></div><div class="result-desc fade-up fade-up-d1">${p.desc}</div><div class="result-roast fade-up fade-up-d2"><div class="result-roast-icon">🤖 AI锐评</div><div class="result-roast-text">"${p.roast}"</div></div>${r.secondary?`<div class="result-card fade-up fade-up-d2 text-center"><div style="font-size:13px;color:var(--text3);margin-bottom:4px">你也有</div><div style="font-size:18px;font-weight:700">${r.secondary.personality.emoji} ${r.secondary.personality.name}</div><div style="font-size:13px;color:var(--text2);margin-top:2px">匹配度 ${Math.round(r.secondary.score)}%</div></div>`:''}
+  <div class="fade-up fade-up-d3"><div class="result-section-title">📊 属性雷达</div><div class="radar-wrap"><canvas id="radarCanvas" width="640" height="640"></canvas><div class="attr-grid">${ALL_ATTRS.map(a=>`<div class="attr-bar"><span class="attr-bar-label">${ATTR_LABEL[a]}</span><div class="attr-bar-track"><div class="attr-bar-fill" style="width:${r.n[a]}%;background:${ATTR_COLOR[a]}"></div></div><span class="attr-bar-val">${Math.round(r.n[a])}</span></div>`).join('')}</div></div></div>
+  <div class="fade-up fade-up-d3"><div class="result-section-title">🏷️ 世界杯副标签</div><div class="result-card"><div class="layer-tags">${r.subTags.map(t=>`<span class="layer-tag">${t.icon} ${t.text}</span>`).join('')}</div></div></div>
+  <div class="fade-up fade-up-d4"><div class="result-section-title">🧬 世界杯DNA</div><div class="result-card"><div class="dna-grid">${r.dna.map(d=>`<div class="dna-item"><span class="flag">${d.flag}</span><div class="name">${d.name}</div><div class="pct">${d.pct}%</div><div class="sub">${d.desc}</div></div>`).join('')}</div></div></div>
+  <div class="fade-up fade-up-d4"><div class="result-section-title">🌌 平行宇宙身份</div><div class="result-card text-center"><div style="font-size:36px;margin-bottom:6px">${r.identity.icon}</div><div style="font-size:16px;font-weight:700;margin-bottom:4px">${r.identity.name}</div><div style="font-size:13px;color:var(--text2);line-height:1.5">${r.identity.desc}</div></div></div>
+  <div class="fade-up fade-up-d4"><div class="result-section-title">⚽ 最佳位置</div><div class="result-card text-center"><div style="margin-bottom:6px">${posSvg(r.position.id)}</div><div style="font-size:16px;font-weight:700;margin-bottom:4px">${r.position.name}</div><div style="font-size:13px;color:var(--text2);line-height:1.5">${r.position.desc}</div></div></div>
+  <div class="fade-up fade-up-d4"><div class="result-section-title">⭐ 本命球星</div><div class="result-card text-center"><div style="font-size:36px;margin-bottom:6px">${r.starPlayer.emoji}</div><div style="font-size:18px;font-weight:700;margin-bottom:1px">${r.starPlayer.cname||r.starPlayer.name}</div><div style="font-size:11px;color:var(--text3);margin-bottom:1px">${r.starPlayer.cname?r.starPlayer.name:''}</div><div style="font-size:12px;color:var(--text2);margin-bottom:6px">${r.starPlayer.team||''}</div><div style="font-size:13px;color:#00c853;margin-bottom:4px">相似度 ${Math.min(99,60+Math.round(r.starPlayer.score/2))}%</div><div style="font-size:13px;color:var(--text3);line-height:1.5">${r.starPlayer.desc}</div></div></div>
+  <div class="fade-up fade-up-d4"><div class="result-section-title">👥 你的梦幻阵容</div><div class="result-card">${r.teammates.length?r.teammates.map(t=>`<div class="teammate-item"><div class="teammate-avatar">${t.personality.emoji}</div><div class="teammate-info"><div class="teammate-name">${t.personality.name}</div><div class="teammate-reason">${t.desc}</div></div></div>`).join(''):`<div class="text-center" style="color:var(--text3);font-size:14px">🤷 你独来独往，一个人就是一支队伍</div>`}</div></div>
+  <div class="share-section fade-up fade-up-d4"><button class="share-btn share-btn-primary" onclick="shareResult()">📤 分享结果</button><button class="share-btn share-btn-secondary" onclick="saveCard()">💾 保存卡片</button></div><div style="display:none" id="shareNotice" class="share-notice">已复制分享链接！发送给朋友即可</div><div class="retake-link" onclick="renderStart()">↻ 重新测试</div></div>`;
+  setTimeout(drawRadar,100);
+}
+function drawRadar(){
+  const c=document.getElementById('radarCanvas');if(!c)return;const ctx=c.getContext('2d');const W=640,H=640,cx=W/2,cy=H/2,R=Math.min(W,H)/2.4;const r=state.result;if(!r)return;const N=ALL_ATTRS.length;
+  ctx.clearRect(0,0,W,H);
+  for(let i=1;i<=5;i++){const r2=R*i/5;ctx.beginPath();ctx.strokeStyle='rgba(0,0,0,.06)';ctx.lineWidth=1;for(let j=0;j<N;j++){const a=Math.PI*2/N*j-Math.PI/2,x=cx+r2*Math.cos(a),y=cy+r2*Math.sin(a);j===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.closePath();ctx.stroke();ctx.fillStyle='rgba(0,0,0,.15)';ctx.font='10px sans-serif';ctx.textAlign='right';ctx.fillText(i*20+'',cx-R*1.05-6,cy+3)}
+  for(let i=0;i<N;i++){const a=Math.PI*2/N*i-Math.PI/2;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+R*Math.cos(a),cy+R*Math.sin(a));ctx.strokeStyle='rgba(0,0,0,.04)';ctx.stroke();const lx=cx+(R+20)*Math.cos(a),ly=cy+(R+20)*Math.sin(a);ctx.fillStyle='rgba(0,0,0,.3)';ctx.font='11px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(ATTR_LABEL[ALL_ATTRS[i]].replace('值',''),lx,ly)}
+  ctx.beginPath();for(let i=0;i<N;i++){const v=r.n[ALL_ATTRS[i]]/100,a=Math.PI*2/N*i-Math.PI/2,x=cx+R*v*Math.cos(a),y=cy+R*v*Math.sin(a);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.closePath();ctx.fillStyle='rgba(26,26,46,.08)';ctx.fill();ctx.strokeStyle='rgba(26,26,46,.3)';ctx.lineWidth=2;ctx.stroke();
+  for(let i=0;i<N;i++){const v=r.n[ALL_ATTRS[i]]/100,a=Math.PI*2/N*i-Math.PI/2,x=cx+R*v*Math.cos(a),y=cy+R*v*Math.sin(a);ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fillStyle='rgba(26,26,46,.5)';ctx.fill()}
+}
+function shareResult(){const u=window.location.href;navigator.clipboard.writeText(u).then(()=>{const n=document.getElementById('shareNotice');if(n){n.style.display='block';setTimeout(()=>{n.style.display='none'},2000)}}).catch(()=>{const t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);const n=document.getElementById('shareNotice');if(n){n.style.display='block';setTimeout(()=>{n.style.display='none'},2000)}})}
+function saveCard(){alert('📸 截图即可保存结果卡片！\n建议截图后发朋友圈分享')}
+render();
+</script>
+</body>
+</html>
